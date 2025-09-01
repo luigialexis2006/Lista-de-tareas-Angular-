@@ -1,21 +1,17 @@
-<h1>NOMBRES: {{ nombres() }}</h1>
-<h1>PROGRAMA: {{ programa() }}</h1>
-<h1>FICHA: {{ ficha() }}</h1>
+<h1>{{ titulo() }} </h1>
+<h3>Vendedor: {{ vendedor() }}</h3>
+<p>Total de productos en exhibición: {{ totalProductos() }}</p>
 
-<app-tareas></app-tareas>
+<hr>
 
-<h1>{{ titulo }}</h1>
-
-<ul>
-  <li *ngFor="let tarea of tareas">{{ tarea }}</li>
-</ul>
-
-<h2>Agregar nueva tarea</h2>
-<input [(ngModel)]="nuevaTarea" placeholder="Escribe una tarea" />
-<button (click)="agregarTarea()">Agregar</button>
-
-<ul>
-  <li *ngFor="let tarea of tareas">{{ tarea }}</li>
-</ul>
+<!-- Grid de productos -->
+<div class="grid">
+  <div class="card" *ngFor="let p of productos()">
+    <img [src]="p.imagen" [alt]="p.nombre" />
+    <h2>{{ p.nombre }}</h2>
+    <p>💲 {{ p.precio }}</p>
+    <button>Comprar</button>
+  </div>
+</div>
 
 <router-outlet />
